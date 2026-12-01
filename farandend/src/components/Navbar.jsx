@@ -1,3 +1,6 @@
+import logo from "../assets/LOGO.webp";
+import githubIcon from "../assets/GitHub.webp";
+
 const Navbar = () => {
   return (
     <div className="flex fixed top-0 w-full z-40 left-1 justify-center items-center ">
@@ -7,7 +10,7 @@ const Navbar = () => {
           href=""
         >
           <span className="text-2xl">{"<"}</span>
-          <img className="w-10" src="src\assets\LOGO.webp" />
+          <img className="w-10" src={logo} alt="PassOP logo" />
           <span className="text-2xl">PassOP</span>
           <span className="text-2xl">{"/>"}</span>
         </a>
@@ -17,7 +20,7 @@ const Navbar = () => {
         ></nav>
         <div className="flex items-center space-x-4">
           <a href="https://github.com/shahidansari30758-cpu" target="_blank">
-            <img className="w-14" src="src\assets\GitHub.webp" alt="" />
+            <img className="w-14" src={githubIcon} alt="GitHub" />
           </a>
         </div>
       </header>

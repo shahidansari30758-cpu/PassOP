@@ -1,13 +1,18 @@
 import { useRef, useEffect, useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import { v4 as uuidv4 } from "uuid";
+import openEye from "../assets/opneeye.svg";
+import closeEye from "../assets/closeeye.svg";
+import copyIcon from "../assets/copy.webp";
+import editIcon from "../assets/Edit.webp";
+import deleteIcon from "../assets/trusbin.webp";
+
 function Maneger() {
   const API_URL = import.meta.env.VITE_API_URL || "https://passop-1-x6j1.onrender.com";
-  const eye = useRef(null);
-  const show = useRef(null);
   const site = useRef(null);
   const username = useRef(null);
   const [relode, setrelod] = useState(true);
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [save, letsave] = useState({
     id: uuidv4(),
     site: "",
@@ -38,14 +43,7 @@ function Maneger() {
   }, [relode]);
 
   const showpassword = () => {
-    if (eye.current.src.includes("opneeye.svg")) {
-      eye.current.src = "src\\assets\\closeeye.svg";
-      show.current.type = "text";
-      console.log(passwordArray);
-    } else {
-      eye.current.src = "src\\assets\\opneeye.svg";
-      show.current.type = "password";
-    }
+    setIsPasswordVisible((visible) => !visible);
   };
   const handleChange = (e) => {
     letsave({
@@ -176,8 +174,7 @@ function Maneger() {
         />
         <div className="w-full relative">
           <input
-            type="password"
-            ref={show}
+            type={isPasswordVisible ? "text" : "password"}
             name="password"
             value={save.password}
             onChange={handleChange}
@@ -185,13 +182,12 @@ function Maneger() {
             placeholder="Enter Password"
           />
           <img
-            ref={eye}
             onClick={() => {
               showpassword();
             }}
-            src="src\assets\opneeye.svg"
+            src={isPasswordVisible ? closeEye : openEye}
             className="absolute top-1.5 cursor-pointer right-2 w-7"
-            alt=""
+            alt={isPasswordVisible ? "Hide password" : "Show password"}
           />
         </div>
       </div>
@@ -271,8 +267,8 @@ function Maneger() {
                         copytost();
                       }}
                       className="w-5 cursor-pointer"
-                      src="src/assets/copy.webp"
-                      alt=""
+                      src={copyIcon}
+                      alt="Copy username"
                     />
                   </td>
                   <td className="px-6 py-4">
@@ -284,8 +280,8 @@ function Maneger() {
                         copytost();
                       }}
                       className="w-5 cursor-pointer"
-                      src="src/assets/copy.webp"
-                      alt=""
+                      src={copyIcon}
+                      alt="Copy password"
                     /></div>
                   </td>
                   <td className="px-6 flex gap-2 justify-center py-4">
@@ -294,7 +290,7 @@ function Maneger() {
                         handleisEdit(item._id);
                       }}
                     >
-                      <img className="w-6 cursor-pointer" src="src\assets\Edit.webp" alt="" />
+                      <img className="w-6 cursor-pointer" src={editIcon} alt="Edit password" />
                     </button>
                     <button
                       onClick={() => {
@@ -303,8 +299,8 @@ function Maneger() {
                     >
                       <img
                         className="w-6 cursor-pointer"
-                        src="src\assets\trusbin.webp"
-                        alt=""
+                        src={deleteIcon}
+                        alt="Delete password"
                       />
                     </button>
                   </td>

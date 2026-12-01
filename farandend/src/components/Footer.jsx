@@ -1,3 +1,5 @@
+import logo from "../assets/LOGO.webp";
+
 const Footer = () => {
   return (
     <footer className="w-full mt-auto z-10 bg-gradient-to-b from-[#9CA3AF] to-[#E5E7EB] text-white">
@@ -7,7 +9,7 @@ const Footer = () => {
           href="#"
         >
           <span className="text-2xl text-black">{"<"}</span>
-          <img className="w-10" src="src\assets\LOGO.webp" />
+          <img className="w-10" src={logo} alt="PassOP logo" />
           <span className="text-2xl text-black">PassOP</span>
           <span className="text-2xl text-black">{"/>"}</span>
         </a>
