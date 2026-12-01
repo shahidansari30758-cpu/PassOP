@@ -2,6 +2,7 @@ import { useRef, useEffect, useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import { v4 as uuidv4 } from "uuid";
 function Maneger() {
+  const API_URL = import.meta.env.VITE_API_URL || "https://passop-1-x6j1.onrender.com";
   const eye = useRef(null);
   const show = useRef(null);
   const site = useRef(null);
@@ -20,12 +21,16 @@ function Maneger() {
   useEffect(() => {
     async function getData() {
       try {
-        const response = await fetch("http://localhost:3000/items");
+        const response = await fetch(`${API_URL}/items`);
+        if (!response.ok) {
+          throw new Error(`Could not load passwords (${response.status})`);
+        }
         const data = await response.json();
-
-        setPasswordArray(data);
+        setPasswordArray(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error("Error fetching data:", error);
+        setPasswordArray([]);
+        toast.error("Could not load passwords. Please check the server.");
       }
     }
 
@@ -69,8 +74,8 @@ function Maneger() {
       console.log("Saved Data:", save);
       try {
         const url = isEdit
-          ? `http://localhost:3000/items/${editId}`
-          : "http://localhost:3000/items";
+          ? `${API_URL}/items/${editId}`
+          : `${API_URL}/items`;
 
         const response = await fetch(url, {
           method: isEdit ? "PUT" : "POST",
@@ -107,7 +112,7 @@ function Maneger() {
   };
 
   const handleDelete = async (id) => {
-    const response = await fetch(`http://localhost:3000/items/${id}`, {
+    const response = await fetch(`${API_URL}/items/${id}`, {
       method: "DELETE",
     });
 

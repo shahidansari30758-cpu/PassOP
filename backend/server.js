@@ -24,14 +24,24 @@ async function connectDB() {
     itemsCollection = db.collection('items'); 
   } catch (err) {
     console.error('Connection error:', err);
+    throw err;
   }
 }
 
-connectDB();
+async function startServer() {
+  if (!process.env.MONGO_URI) {
+    throw new Error('MONGO_URI is not configured');
+  }
+
+  await connectDB();
+  app.listen(port, "0.0.0.0", () => {
+    console.log(`Server running at http://localhost:${port}`);
+  });
+}
 
 // Test Route
 app.get('/', (req, res) => {
-  res.send('heloo');
+  res.send(itemsCollection ? 'hello' : 'Database unavailable');
 });
 
 // 1. CREATE
@@ -79,6 +89,7 @@ app.delete('/items/:id', async (req, res) => {
   }
 });
 
-app.listen(port, "0.0.0.0", () => {
-  console.log(`Server running at http://localhost:${port}`);
+startServer().catch((err) => {
+  console.error('Server failed to start:', err.message);
+  process.exit(1);
 });
