@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="public\hero.png" href="/public/hero.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>password-manger-app</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+    const openMenu = document.getElementById('openMenu');
+    const closeMenu = document.getElementById('closeMenu');
+    const menu = document.getElementById('menu');
+
+    openMenu.addEventListener('click', () => {
+        menu.classList.remove('max-md:w-0');
+        menu.classList.add('max-md:w-full');
+    });
+
+    closeMenu.addEventListener('click', () => {
+        menu.classList.remove('max-md:w-full');
+        menu.classList.add('max-md:w-0');
+    });
+</script>
+  </body>
+</html>
