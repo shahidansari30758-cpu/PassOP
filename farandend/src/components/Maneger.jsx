@@ -20,7 +20,7 @@ function Maneger() {
   useEffect(() => {
     async function getData() {
       try {
-        const response = await fetch("http://localhost:3000/items");
+        const response = await fetch("https://passop-1-x6j1.onrender.com/items");
         const data = await response.json();
 
         setPasswordArray(data);
@@ -69,8 +69,8 @@ function Maneger() {
       console.log("Saved Data:", save);
       try {
         const url = isEdit
-          ? `http://localhost:3000/items/${editId}`
-          : "http://localhost:3000/items";
+          ? `https://passop-1-x6j1.onrender.com/items/${editId}`
+          : "https://passop-1-x6j1.onrender.com/items";
 
         const response = await fetch(url, {
           method: isEdit ? "PUT" : "POST",
@@ -107,7 +107,7 @@ function Maneger() {
   };
 
   const handleDelete = async (id) => {
-    const response = await fetch(`http://localhost:3000/items/${id}`, {
+    const response = await fetch(`https://passop-1-x6j1.onrender.com/items/${id}`, {
       method: "DELETE",
     });
 
