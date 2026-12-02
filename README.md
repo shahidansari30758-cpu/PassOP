@@ -52,7 +52,7 @@ Users can add, update, view, and delete their saved credentials through an inter
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/shahidansari30758-cpu/PassOP/tree/main
 ```
 
 ### 2. Navigate to the Project
